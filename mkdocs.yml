@@ -1,20 +1,15 @@
-site_name: "Веб-программирование. Арсений Сафьянчиков, К3341"
-docs_dir: students/k3341/laboratory_works/Arseniy_Safianchickov
+site_name: "ЛР1 — Арсений Сафьянчиков, К3341"
+docs_dir: students/k3341/laboratory_works/Arseniy_Safianchickov/laboratory_work_1
 site_dir: site
 theme:
   name: material
   language: ru
 nav:
-  - Главная: index.md
-  - Отчёт ЛР1: laboratory_work_1/README.md
-  - Отчёт ЛР3: laboratory_work_3/README.md
-  - Практики 3.1 и 3.2: laboratory_work_3/practices.md
+  - Отчёт ЛР1: README.md
 exclude_docs: |
-  /laboratory_work_1/task_*/
-  /laboratory_work_1/smoke_test.py
-  /laboratory_work_3/bd_example/
-  /laboratory_work_3/config/
-  /laboratory_work_3/hotel/
-  /laboratory_work_3/manage.py
-  /laboratory_work_3/requirements.txt
-  /laboratory_work_3/*.pdf
+  /task_1/
+  /task_2/
+  /task_3/
+  /task_4/
+  /task_5/
+  /smoke_test.py
