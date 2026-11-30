@@ -1,0 +1,11 @@
+[
+  {"model": "practice.profession", "pk": 1, "fields": {"title": "Разработчик", "description": "Пишет код."}},
+  {"model": "practice.profession", "pk": 2, "fields": {"title": "Тестировщик", "description": "Проверяет работу приложения."}},
+  {"model": "practice.skill", "pk": 1, "fields": {"title": "Python"}},
+  {"model": "practice.skill", "pk": 2, "fields": {"title": "SQL"}},
+  {"model": "practice.warrior", "pk": 1, "fields": {"name": "Алексей", "race": "d", "level": 8, "profession": 1}},
+  {"model": "practice.warrior", "pk": 2, "fields": {"name": "Мария", "race": "s", "level": 4, "profession": 2}},
+  {"model": "practice.skillofwarrior", "pk": 1, "fields": {"warrior": 1, "skill": 1, "level": 5}},
+  {"model": "practice.skillofwarrior", "pk": 2, "fields": {"warrior": 1, "skill": 2, "level": 3}},
+  {"model": "practice.skillofwarrior", "pk": 3, "fields": {"warrior": 2, "skill": 2, "level": 4}}
+]
