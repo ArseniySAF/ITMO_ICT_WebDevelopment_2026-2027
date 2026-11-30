@@ -1,5 +1,5 @@
 site_name: "ЛР1 — Арсений Сафьянчиков, К3341"
-docs_dir: students/k3341/Arseniy_Safianchickov/Lr1
+docs_dir: students/k3341/laboratory_works/Arseniy_Safianchickov/laboratory_work_1
 site_dir: site
 theme:
   name: material
