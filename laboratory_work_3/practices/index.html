@@ -248,6 +248,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../laboratory_work_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт ЛР2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratory_work_2/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики 2.1–2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../" class="md-nav__link">
         
   
@@ -452,24 +506,31 @@
 
 
 <h1 id="31-32">Практики 3.1 и 3.2</h1>
-<p>Обе работы находятся в <code>students/k3341/practical_works/Arseniy_Safianchickov/simple_drf_project</code>. Проект использует отдельную базу <code>lab3_practice</code> в том же PostgreSQL.</p>
+<p>Практика 3.1 выполняется в <a href="../../laboratory_work_2/practices/">проекте практики 2.1</a> на SQLite. Практика 3.2 использует PostgreSQL и базу <code>lab3_practice</code>.</p>
 <h2 id="_1">Запуск</h2>
-<p>Команды выполняются из корня репозитория после запуска PostgreSQL. При первом запуске создай базу <code>lab3_practice</code>.</p>
-<pre><code class="language-bash">docker compose exec -T postgres createdb -U hotel lab3_practice
+<p>Выполни команды из корня репозитория. Если нужны все данные практик 2.1–2.3, загрузи <code>owners_demo</code> в пустую базу сразу после миграций, до первого запуска <code>practice31</code>.</p>
+<pre><code class="language-bash">bash ./setup-lab-tools.sh
+LAB_PY=.lab-tools/venv/bin/python
+WEB=students/k3341/practical_works/Arseniy_Safianchickov/simple_django_web_project
+&quot;$LAB_PY&quot; &quot;$WEB/manage.py&quot; migrate
+&quot;$LAB_PY&quot; &quot;$WEB/manage.py&quot; practice31
+&quot;$LAB_PY&quot; &quot;$WEB/manage.py&quot; test project_first_app
+
+# Практика 3.2. Создай базу только при первом запуске.
+docker compose exec -T postgres createdb -U hotel lab3_practice
 
 PRACTICE=students/k3341/practical_works/Arseniy_Safianchickov/simple_drf_project
 LAB_PY=.lab-tools/venv/bin/python
 export PGPASSWORD=&quot;$(cat .lab-tools/postgres.password)&quot;
 
 &quot;$LAB_PY&quot; &quot;$PRACTICE/manage.py&quot; migrate
-&quot;$LAB_PY&quot; &quot;$PRACTICE/manage.py&quot; practice31
 &quot;$LAB_PY&quot; &quot;$PRACTICE/manage.py&quot; loaddata warriors_demo
 &quot;$LAB_PY&quot; &quot;$PRACTICE/manage.py&quot; test practice
 &quot;$LAB_PY&quot; &quot;$PRACTICE/manage.py&quot; runserver 127.0.0.1:8001
 </code></pre>
 <p>Команда <code>practice31</code> заполняет свои данные и выводит JSON. Повторный запуск сохраняет те же записи. <code>warriors_demo</code> загружает исходные данные для практики 3.2, поэтому повторная загрузка возвращает этим записям исходные значения.</p>
 <h2 id="31-django-orm">Практика 3.1. Запросы Django ORM</h2>
-<p>В <code>models.py</code> описаны автовладелец, автомобиль, удостоверение и период владения. Связь между владельцами и автомобилями проходит через <code>Ownership</code>. Периоды на каждом автомобиле можно посмотреть через обратную связь <code>ownerships</code>. Команда создала 6 владельцев, 5 автомобилей, 6 удостоверений и 10 записей о владении. У каждого владельца от одной до двух машин.</p>
+<p>В <code>project_first_app/models.py</code> описаны автовладелец, автомобиль, удостоверение и период владения. Связь между владельцами и автомобилями проходит через <code>Ownership</code>. Периоды на каждом автомобиле можно посмотреть через обратную связь <code>ownerships</code>. Команда создала 6 владельцев, 5 автомобилей, 6 удостоверений и 10 записей о владении. У каждого владельца от одной до двух машин.</p>
 <table>
 <thead>
 <tr>
@@ -531,7 +592,7 @@ export PGPASSWORD=&quot;$(cat .lab-tools/postgres.password)&quot;
 </tr>
 </tbody>
 </table>
-<p>Все запросы находятся в <code>practice/management/commands/practice31.py</code>. При подсчёте машин один повторный период владения той же машиной учитывается один раз.</p>
+<p>Команда находится в <code>simple_drf_project/orm_queries/management/commands/practice31.py</code>. Прежний вызов через <code>simple_drf_project/manage.py practice31</code> также использует настройки проекта 2.1. Существующие таблицы PostgreSQL при этом не меняются. При подсчёте машин один повторный период владения той же машиной учитывается один раз.</p>
 <h2 id="32-drf">Практика 3.2. Представления и сериализаторы DRF</h2>
 <p>У воина есть имя, уровень, категория и профессия. Список умений связан через <code>SkillOfWarrior</code>, где хранится уровень освоения каждого умения. Вложенная профессия выбирается через <code>select_related</code>, уровни и умения подгружаются через <code>prefetch_related</code>.</p>
 <table>

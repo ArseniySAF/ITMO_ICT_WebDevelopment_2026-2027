@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../laboratory_work_1/">
+        <link rel="prev" href="../laboratory_work_2/practices/">
       
       
         <link rel="next" href="practices/">
@@ -247,6 +247,60 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../laboratory_work_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт ЛР2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laboratory_work_2/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики 2.1–2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -314,6 +368,17 @@
     <span class="md-ellipsis">
       
         Запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связь с ЛР № 2
       
     </span>
   </a>
@@ -470,6 +535,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#no-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связь с ЛР № 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -583,6 +659,8 @@ export PGPASSWORD=&quot;$(cat .lab-tools/postgres.password)&quot;
 &quot;$LAB_PY&quot; -m mkdocs build --strict
 </code></pre>
 <p>Django создаёт отдельную базу <code>test_hotel</code> на время тестов. Чтобы остановить контейнер PostgreSQL с сохранением данных, выполни <code>docker compose stop postgres</code>.</p>
+<h2 id="no-2">Связь с ЛР № 2</h2>
+<p><a href="../laboratory_work_2/">Сайт бронирования</a> использует модели и миграции <code>hotel</code>, проверку заездов через <code>StaySerializer</code> и два представления API. На порту 8002 сотрудник видит проживания и квартальный отчёт из базы <code>lab2_hotel</code>. На порту 8000 полный API работает с базой <code>hotel</code> по токену. Данные между базами не копируются.</p>
 <h2 id="_2">Модель БД</h2>
 <table>
 <thead>
