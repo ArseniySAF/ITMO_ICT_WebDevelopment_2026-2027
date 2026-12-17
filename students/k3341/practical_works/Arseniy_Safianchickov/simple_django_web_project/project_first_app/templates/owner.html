@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ owner }}{% endblock %}
+{% block content %}
+<h1>{{ owner }}</h1>
+<p>Логин {{ owner.username }}</p>
+{% if user.is_staff %}
+<dl>
+  <dt>Дата рождения</dt><dd>{{ owner.birth_date|default:"—" }}</dd>
+  <dt>Паспорт</dt><dd>{{ owner.passport_number|default:"—" }}</dd>
+  <dt>Домашний адрес</dt><dd>{{ owner.address|default:"—" }}</dd>
+  <dt>Национальность</dt><dd>{{ owner.nationality|default:"—" }}</dd>
+</dl>
+<h2>Удостоверения</h2>
+<ul>{% for license in owner.licenses.all %}<li>{{ license.number }} · {{ license.category }} · {{ license.issued_on }}</li>
+{% empty %}<li>Удостоверений нет.</li>{% endfor %}</ul>
+{% endif %}
+<h2>Автомобили</h2>
+<ul>{% for item in owner.ownerships.all %}
+  <li><a href="{% url 'car' item.car_id %}">{{ item.car }}</a> · {{ item.starts_on }} — {{ item.ends_on|default:"по настоящее время" }}</li>
+{% empty %}<li>Автомобилей нет.</li>{% endfor %}</ul>
+{% endblock %}

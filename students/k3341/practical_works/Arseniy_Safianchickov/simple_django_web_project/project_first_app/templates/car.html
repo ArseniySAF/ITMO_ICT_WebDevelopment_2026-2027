@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ car }}{% endblock %}
+{% block content %}
+<h1>{{ car }}</h1>
+<p>Цвет {{ car.color|default:"не указан" }}</p>
+<h2>История владения</h2>
+<ul>
+  {% for item in car.ownerships.all %}
+    <li><a href="{% url 'owner' item.owner_id %}">{{ item.owner }}</a> · {{ item.starts_on }} — {{ item.ends_on|default:"по настоящее время" }}</li>
+  {% empty %}<li>История владения пуста.</li>{% endfor %}
+</ul>
+{% if user.is_staff %}
+  <p><a href="{% url 'car_edit' car.pk %}">Изменить</a> · <a href="{% url 'car_delete' car.pk %}">Удалить</a></p>
+{% endif %}
+{% endblock %}

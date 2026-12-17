@@ -1,0 +1,4 @@
+{% extends "form.jinja" %}
+{% set title = "Вход" %}
+{% set submit = "Войти" %}
+{% block extra_fields %}<input type="hidden" name="next" value="{{ next }}">{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Автомобили{% endblock %}
+{% block content %}
+<h1>Автомобили</h1>
+{% if user.is_staff %}<p><a href="{% url 'car_add' %}">Добавить автомобиль</a></p>{% endif %}
+<ul>
+  {% for car in object_list %}<li><a href="{% url 'car' car.pk %}">{{ car }}</a></li>
+  {% empty %}<li>Автомобилей пока нет.</li>{% endfor %}
+</ul>
+{% endblock %}

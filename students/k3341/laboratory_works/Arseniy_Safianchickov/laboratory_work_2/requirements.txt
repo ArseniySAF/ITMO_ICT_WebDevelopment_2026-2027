@@ -1,0 +1,2 @@
+-r ../laboratory_work_3/requirements.txt
+Jinja2>=3.1,<4

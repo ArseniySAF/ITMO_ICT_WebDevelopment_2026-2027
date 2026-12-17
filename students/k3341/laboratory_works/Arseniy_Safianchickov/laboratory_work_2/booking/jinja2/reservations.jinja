@@ -1,0 +1,21 @@
+{% extends "base.jinja" %}
+{% block title %}Мои бронирования{% endblock %}
+{% block content %}
+<h1>Мои бронирования</h1>
+{% for item in items %}
+  <article class="card review">
+    <h2><a href="{{ url('room', kwargs={'pk': item.listing_id}) }}">{{ item.listing }}</a></h2>
+    <p>{{ item.arrival|date_label }} — {{ item.departure|date_label }} · {{ item.status }}</p>
+    {% if not item.stay_id %}
+      <div class="actions">
+        <a href="{{ url('edit_reservation', kwargs={'pk': item.pk}) }}">Изменить</a>
+        <a href="{{ url('cancel_reservation', kwargs={'pk': item.pk}) }}">Удалить</a>
+      </div>
+    {% elif item.stay.check_out and not item.review %}
+      <a href="{{ url('review', kwargs={'pk': item.pk}) }}">Оставить отзыв</a>
+    {% endif %}
+  </article>
+{% else %}
+  <p>Бронирований пока нет. <a href="{{ url('catalog') }}">Выбрать номер</a></p>
+{% endfor %}
+{% endblock %}

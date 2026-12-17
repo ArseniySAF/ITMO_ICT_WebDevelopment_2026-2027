@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Автовладельцы</h1>
+<p><a href="{% url 'owner_add' %}">Добавить владельца</a></p>
+<ul>
+  {% for owner in owners %}<li><a href="{% url 'owner' owner.pk %}">{{ owner }}</a> · {{ owner.username }}</li>
+  {% empty %}<li>Владельцев пока нет.</li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,518 @@
+[
+{
+  "model": "project_first_app.car",
+  "pk": 1,
+  "fields": {
+    "plate": "DEMO-01",
+    "brand": "Toyota",
+    "model": "Corolla",
+    "color": "красный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 2,
+  "fields": {
+    "plate": "DEMO-02",
+    "brand": "Kia",
+    "model": "Rio",
+    "color": "белый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 3,
+  "fields": {
+    "plate": "DEMO-03",
+    "brand": "Toyota",
+    "model": "Camry",
+    "color": "красный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 4,
+  "fields": {
+    "plate": "DEMO-04",
+    "brand": "Ford",
+    "model": "Focus",
+    "color": "синий"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 5,
+  "fields": {
+    "plate": "DEMO-05",
+    "brand": "Lada",
+    "model": "Vesta",
+    "color": "чёрный"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 6,
+  "fields": {
+    "plate": "DEMO-06",
+    "brand": "Skoda",
+    "model": "Rapid",
+    "color": "серый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 7,
+  "fields": {
+    "plate": "DEMO-07",
+    "brand": "Hyundai",
+    "model": "Solaris",
+    "color": "белый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 8,
+  "fields": {
+    "plate": "DEMO-08",
+    "brand": "Renault",
+    "model": "Logan",
+    "color": "синий"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 9,
+  "fields": {
+    "plate": "DEMO-09",
+    "brand": "Nissan",
+    "model": "Almera",
+    "color": "серый"
+  }
+},
+{
+  "model": "project_first_app.car",
+  "pk": 10,
+  "fields": {
+    "plate": "DEMO-10",
+    "brand": "Volkswagen",
+    "model": "Polo",
+    "color": "чёрный"
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 2,
+  "fields": {
+    "password": "!JCTjvwPChOLQlUfNUe9ULX2QAYdiTnC70CqMAjDc",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner01",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.097Z",
+    "first_name": "Олег",
+    "last_name": "Соколов",
+    "birth_date": "1989-01-01",
+    "passport_number": "DEMO-P-01",
+    "address": "Учебная ул., 1",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 3,
+  "fields": {
+    "password": "!f24PxiT2Yecrpu3cedYxnU7foDUZ4dHSh96bAJxY",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner02",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.169Z",
+    "first_name": "Олег",
+    "last_name": "Петров",
+    "birth_date": "1990-01-02",
+    "passport_number": "DEMO-P-02",
+    "address": "Учебная ул., 2",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 4,
+  "fields": {
+    "password": "!4m1rxnqLPthR3lM5SWoYihRw3fa9QpYZyP7m8S3s",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner03",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.234Z",
+    "first_name": "Анна",
+    "last_name": "Волкова",
+    "birth_date": "1995-01-03",
+    "passport_number": "DEMO-P-03",
+    "address": "Учебная ул., 3",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 5,
+  "fields": {
+    "password": "!hBslzKAFSiHsIvJO2dXaCx63fp7EMVMdgR2Hc3wb",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner04",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.300Z",
+    "first_name": "Ирина",
+    "last_name": "Орлова",
+    "birth_date": "1988-01-04",
+    "passport_number": "DEMO-P-04",
+    "address": "Учебная ул., 4",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 6,
+  "fields": {
+    "password": "!buBaKOMEv6ffWQWjJVq2YJFzdJWsdgQn7AtJZHXj",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner05",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.367Z",
+    "first_name": "Максим",
+    "last_name": "Кузнецов",
+    "birth_date": "1990-01-05",
+    "passport_number": "DEMO-P-05",
+    "address": "Учебная ул., 5",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 7,
+  "fields": {
+    "password": "!gLc21lrb4m9IONT7e43vjby4qhK6wd7FQPoxoTGh",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner06",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.431Z",
+    "first_name": "Вера",
+    "last_name": "Смирнова",
+    "birth_date": "1993-01-06",
+    "passport_number": "DEMO-P-06",
+    "address": "Учебная ул., 6",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 8,
+  "fields": {
+    "password": "!xLiL4cQ28I9AOFOBCDdPFxuxT3VJVEbqR1II7FEy",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner07",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.498Z",
+    "first_name": "Мария",
+    "last_name": "Седова",
+    "birth_date": "1972-01-07",
+    "passport_number": "DEMO-P-07",
+    "address": "Учебная ул., 7",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.owner",
+  "pk": 9,
+  "fields": {
+    "password": "!TIkXV6u7fJy8sk1KTRTLpxinlQGeADwwEHvMdxLa",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "owner08",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T07:43:03.567Z",
+    "first_name": "Павел",
+    "last_name": "Белов",
+    "birth_date": "1971-01-08",
+    "passport_number": "DEMO-P-08",
+    "address": "Учебная ул., 8",
+    "nationality": "Россия",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 1,
+  "fields": {
+    "owner": 2,
+    "number": "PR31-01",
+    "category": "B",
+    "issued_on": "2009-02-01"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 2,
+  "fields": {
+    "owner": 3,
+    "number": "PR31-02",
+    "category": "B",
+    "issued_on": "2010-02-02"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 3,
+  "fields": {
+    "owner": 4,
+    "number": "PR31-03",
+    "category": "B",
+    "issued_on": "2015-02-03"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 4,
+  "fields": {
+    "owner": 5,
+    "number": "PR31-04",
+    "category": "B",
+    "issued_on": "2008-02-04"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 5,
+  "fields": {
+    "owner": 6,
+    "number": "PR31-05",
+    "category": "B",
+    "issued_on": "2010-02-05"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 6,
+  "fields": {
+    "owner": 7,
+    "number": "PR31-06",
+    "category": "B",
+    "issued_on": "2013-02-06"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 7,
+  "fields": {
+    "owner": 8,
+    "number": "PR31-07",
+    "category": "B",
+    "issued_on": "1992-02-07"
+  }
+},
+{
+  "model": "project_first_app.driverlicense",
+  "pk": 8,
+  "fields": {
+    "owner": 9,
+    "number": "PR31-08",
+    "category": "B",
+    "issued_on": "1991-02-08"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 1,
+  "fields": {
+    "owner": 2,
+    "car": 1,
+    "starts_on": "2010-06-01",
+    "ends_on": "2014-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 2,
+  "fields": {
+    "owner": 2,
+    "car": 2,
+    "starts_on": "2018-06-01",
+    "ends_on": "2021-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 3,
+  "fields": {
+    "owner": 3,
+    "car": 3,
+    "starts_on": "2010-06-01",
+    "ends_on": "2016-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 4,
+  "fields": {
+    "owner": 4,
+    "car": 1,
+    "starts_on": "2020-06-01",
+    "ends_on": "2024-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 5,
+  "fields": {
+    "owner": 4,
+    "car": 4,
+    "starts_on": "2021-06-01",
+    "ends_on": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 6,
+  "fields": {
+    "owner": 5,
+    "car": 2,
+    "starts_on": "2012-06-01",
+    "ends_on": "2016-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 7,
+  "fields": {
+    "owner": 5,
+    "car": 5,
+    "starts_on": "2022-06-01",
+    "ends_on": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 8,
+  "fields": {
+    "owner": 6,
+    "car": 5,
+    "starts_on": "2010-06-01",
+    "ends_on": "2019-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 9,
+  "fields": {
+    "owner": 7,
+    "car": 3,
+    "starts_on": "2018-06-01",
+    "ends_on": null
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 10,
+  "fields": {
+    "owner": 7,
+    "car": 4,
+    "starts_on": "2014-06-01",
+    "ends_on": "2020-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 11,
+  "fields": {
+    "owner": 8,
+    "car": 6,
+    "starts_on": "1994-06-01",
+    "ends_on": "1995-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 12,
+  "fields": {
+    "owner": 8,
+    "car": 7,
+    "starts_on": "1996-06-01",
+    "ends_on": "1997-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 13,
+  "fields": {
+    "owner": 8,
+    "car": 8,
+    "starts_on": "1998-06-01",
+    "ends_on": "1999-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 14,
+  "fields": {
+    "owner": 9,
+    "car": 9,
+    "starts_on": "1994-06-01",
+    "ends_on": "1995-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 15,
+  "fields": {
+    "owner": 9,
+    "car": 10,
+    "starts_on": "1996-06-01",
+    "ends_on": "1997-12-31"
+  }
+},
+{
+  "model": "project_first_app.ownership",
+  "pk": 16,
+  "fields": {
+    "owner": 9,
+    "car": 6,
+    "starts_on": "1998-06-01",
+    "ends_on": "1999-12-31"
+  }
+}
+]

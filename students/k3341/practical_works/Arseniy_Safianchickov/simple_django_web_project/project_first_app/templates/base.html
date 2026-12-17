@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Автовладельцы{% endblock %}</title>
+</head>
+<body>
+  <nav aria-label="Основное меню">
+    <a href="{% url 'owners' %}">Владельцы</a> ·
+    <a href="{% url 'cars' %}">Автомобили</a> ·
+    <a href="{% url 'admin:index' %}">Django Admin</a>
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

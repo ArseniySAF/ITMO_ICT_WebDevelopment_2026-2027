@@ -1,13 +1,14 @@
 import json
 from datetime import date
 
-from django.core.management.base import BaseCommand
-from django.db import transaction
+from django.core.management.base import BaseCommand, CommandError
+from django.db import IntegrityError, transaction
+from django.core.exceptions import ValidationError
 from django.db.models import Count, Max, Min, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
-from practice.models import Car, DriverLicense, Owner, Ownership
+from project_first_app.models import Car, DriverLicense, Owner, Ownership
 
 
 CARS = [
@@ -39,16 +40,21 @@ def seed_data():
     owners = []
     for index, (first, last, license_year, holdings) in enumerate(OWNERS, 1):
         birth_date = date(license_year - 20, 1, index)
-        owner, _ = Owner.objects.get_or_create(first_name=first, last_name=last, birth_date=birth_date)
+        owner, _ = Owner.objects.get_or_create(
+            username=f"owner{index:02}", first_name=first, last_name=last, birth_date=birth_date,
+            defaults={"password": "!"},
+        )
         DriverLicense.objects.get_or_create(
-            number=f"PR31-{index:02}",
-            defaults={"owner": owner, "category": "B", "issued_on": date(license_year, 2, index)},
+            owner=owner, number=f"PR31-{index:02}",
+            defaults={"category": "B", "issued_on": date(license_year, 2, index)},
         )
         for car_index, start, end in holdings:
-            Ownership.objects.get_or_create(
+            period, created = Ownership.objects.get_or_create(
                 owner=owner, car=cars[car_index], starts_on=date(start, 6, 1),
                 defaults={"ends_on": date(end, 12, 31) if end else None},
             )
+            if created:
+                period.full_clean()
         owners.append(owner.pk)
     return owners, [car.pk for car in cars]
 
@@ -58,7 +64,10 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        owner_ids, car_ids = seed_data()
+        try:
+            owner_ids, car_ids = seed_data()
+        except (IntegrityError, ValidationError) as error:
+            raise CommandError("Демо-данные конфликтуют с существующими записями. Изменения отменены.") from error
         owners = Owner.objects.filter(pk__in=owner_ids)
         cars = Car.objects.filter(pk__in=car_ids)
         licenses = DriverLicense.objects.filter(owner__in=owners)

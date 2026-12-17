@@ -1,0 +1,30 @@
+{% extends "base.jinja" %}
+{% block title %}Номер {{ listing.room.number }}{% endblock %}
+{% block content %}
+<a href="{{ url('catalog') }}">Все номера</a>
+<h1>Номер {{ listing.room.number }}</h1>
+<div class="card">
+  <h2>{{ listing.hotel.name }}</h2>
+  <p>{{ listing.hotel.description }}</p>
+  <dl>
+    <dt>Адрес</dt><dd>{{ listing.hotel.address }}</dd>
+    <dt>Владелец</dt><dd>{{ listing.hotel.owner }}</dd>
+    <dt>Тип номера</dt><dd>{{ listing.room.room_type.name }}</dd>
+    <dt>Вместимость</dt><dd>До {{ listing.room.room_type.capacity }} чел.</dd>
+    <dt>Удобства</dt><dd>{{ listing.amenities }}</dd>
+    <dt>Тариф сегодня</dt><dd>{% if rate %}{{ rate.daily_rate }} ₽ за ночь{% else %}Уточняется{% endif %}</dd>
+  </dl>
+  {% if not user.is_authenticated or user.guestaccount %}<a class="button" href="{{ url('reserve', kwargs={'listing_id': listing.pk}) }}">Забронировать</a>{% endif %}
+</div>
+<h2>Отзывы</h2>
+{% for review in reviews %}
+  <article class="card review">
+    {% set stay = review.reservation.stay %}
+    <strong>{{ stay.guest.first_name }} {{ stay.guest.last_name[:1] }}. · {{ review.rating }}/10</strong>
+    <p class="muted">{{ stay.check_in|date_label }} — {{ stay.check_out|date_label }}</p>
+    <p>{{ review.text }}</p>
+  </article>
+{% else %}
+  <p>Отзывов пока нет.</p>
+{% endfor %}
+{% endblock %}
