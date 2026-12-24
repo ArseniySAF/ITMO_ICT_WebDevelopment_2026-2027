@@ -497,6 +497,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laboratory_work_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт ЛР4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laboratory_work_4/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики 4.2 и 4.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -736,7 +790,17 @@ export PGPASSWORD=&quot;$(cat .lab-tools/postgres.password)&quot;
 <tr>
 <td><code>GET /auth/users/me/</code></td>
 <td>Заголовок с токеном.</td>
-<td><code>200</code>, данные текущего пользователя.</td>
+<td><code>200</code>, данные текущего пользователя и признак <code>is_staff</code> для чтения.</td>
+</tr>
+<tr>
+<td><code>PATCH /auth/users/me/</code></td>
+<td><code>email</code></td>
+<td><code>200</code>, обновлённый профиль.</td>
+</tr>
+<tr>
+<td><code>POST /auth/users/set_password/</code></td>
+<td><code>current_password</code>, <code>new_password</code></td>
+<td><code>204</code>, прежний токен отозван.</td>
 </tr>
 <tr>
 <td><code>POST /auth/token/logout/</code></td>
