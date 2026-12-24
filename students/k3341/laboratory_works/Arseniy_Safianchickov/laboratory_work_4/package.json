@@ -1,0 +1,22 @@
+{
+  "name": "hotel-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
+    "test": "node --test src/hotel.test.js"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.96.0",
+    "axios": "^1.23.0",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5",
+    "vuetify": "^3.13.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^7.3.8"
+  }
+}

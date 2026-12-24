@@ -4,10 +4,17 @@ from decimal import Decimal
 
 from django.db.models import Q
 from django.utils import timezone
+from djoser.serializers import UserSerializer
 from rest_framework import serializers
 
 from . import models
 from .queries import DAY, overlapping_stays
+
+
+class ProfileSerializer(UserSerializer):
+    class Meta(UserSerializer.Meta):
+        fields = (*UserSerializer.Meta.fields, "is_staff")
+        read_only_fields = (*UserSerializer.Meta.read_only_fields, "is_staff")
 
 
 def input_values(attrs, instance, *fields):

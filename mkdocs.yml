@@ -11,6 +11,8 @@ nav:
   - Практики 2.1–2.3: laboratory_work_2/practices.md
   - Отчёт ЛР3: laboratory_work_3/README.md
   - Практики 3.1 и 3.2: laboratory_work_3/practices.md
+  - Отчёт ЛР4: laboratory_work_4/README.md
+  - Практики 4.2 и 4.3: laboratory_work_4/practices.md
 exclude_docs: |
   /laboratory_work_1/task_*/
   /laboratory_work_1/smoke_test.py
@@ -24,3 +26,10 @@ exclude_docs: |
   /laboratory_work_3/manage.py
   /laboratory_work_3/requirements.txt
   /laboratory_work_3/*.pdf
+  /laboratory_work_4/node_modules/
+  /laboratory_work_4/dist/
+  /laboratory_work_4/src/
+  /laboratory_work_4/index.html
+  /laboratory_work_4/package*.json
+  /laboratory_work_4/vite.config.js
+  /laboratory_work_4/*.docx

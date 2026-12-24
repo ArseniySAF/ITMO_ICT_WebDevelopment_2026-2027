@@ -69,6 +69,17 @@ class HotelAPITests(APITestCase):
             "check_out": end,
         })
 
+    def test_cors_preflight(self):
+        for path in ("/auth/token/login/", "/api/guests/"):
+            for origin in ("http://127.0.0.1:5173", "http://localhost:5173", "https://example.org"):
+                response = self.client.options(
+                    path, HTTP_ORIGIN=origin, HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+                    HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,content-type",
+                )
+                self.assertEqual(response.status_code, 200)
+                expected = None if origin == "https://example.org" else origin
+                self.assertEqual(response.get("Access-Control-Allow-Origin"), expected)
+
     def test_registration_login_current_user_and_permissions(self):
         self.client.force_authenticate(user=None)
         self.call("get", "/api/guests/", 401)
@@ -86,6 +97,29 @@ class HotelAPITests(APITestCase):
         })["auth_token"]
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
         self.call("get", "/api/guests/", 200)
+
+    def test_profile_update_and_password_change(self):
+        self.client.force_authenticate(user=None)
+        credentials = {"username": "visitor", "password": token_urlsafe(27)}
+        self.call("post", "/auth/users/", 201, credentials)
+        token = self.call("post", "/auth/token/login/", 200, credentials)["auth_token"]
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
+        profile = self.call("patch", "/auth/users/me/", 200, {
+            "email": "visitor@example.org", "is_staff": True,
+        })
+        self.assertEqual(profile["email"], "visitor@example.org")
+        self.assertFalse(profile["is_staff"])
+        self.call("get", "/api/guests/", 403)
+        password = token_urlsafe(27)
+        self.call("post", "/auth/users/set_password/", 400, {
+            "current_password": "wrong", "new_password": password,
+        })
+        self.call("post", "/auth/users/set_password/", 204, {
+            "current_password": credentials["password"], "new_password": password,
+        })
+        self.call("get", "/auth/users/me/", 401)
+        self.call("post", "/auth/token/login/", 400, credentials)
+        self.call("post", "/auth/token/login/", 200, {**credentials, "password": password})
 
     def test_crud_and_protected_references(self):
         city = self.call("post", "/api/cities/", 201, {"name": "Псков"})

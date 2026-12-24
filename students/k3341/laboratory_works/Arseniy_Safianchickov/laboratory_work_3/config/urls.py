@@ -25,7 +25,8 @@ urlpatterns = [
         UserViewSet.as_view({"post": "create"}, authentication_classes=[]),
         name="user-list",
     ),
-    path("auth/users/me/", UserViewSet.as_view({"get": "me"}), name="user-me"),
+    path("auth/users/me/", UserViewSet.as_view({"get": "me", "patch": "me"}), name="user-me"),
+    path("auth/users/set_password/", UserViewSet.as_view({"post": "set_password"}), name="set-password"),
     path("auth/token/login/", TokenCreateView.as_view(authentication_classes=[]), name="login"),
     path("auth/token/logout/", TokenDestroyView.as_view(), name="logout"),
 ]
